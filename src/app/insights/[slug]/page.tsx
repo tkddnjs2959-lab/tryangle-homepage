@@ -6,7 +6,7 @@ import styles from './page.module.css';
 import InsightViewTracker from './InsightViewTracker';
 import ShareButton from './ShareButton';
 
-const KAKAO_URL = 'https://app.tryangle-official.co.kr/go/kakao?utm_source=homepage&utm_medium=owned&utm_campaign=insight_article&utm_content=insight';
+const KAKAO_URL = 'https://pf.kakao.com/_mWxcMb';
 
 export function generateStaticParams() {
   return INSIGHTS.map(({ slug }) => ({ slug }));

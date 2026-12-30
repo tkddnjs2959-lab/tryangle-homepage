@@ -3,7 +3,7 @@ import { INSIGHTS } from './content';
 import styles from './index.module.css';
 import TrackedLink from '../TrackedLink';
 
-const KAKAO_URL = 'https://app.tryangle-official.co.kr/go/kakao?utm_source=homepage&utm_medium=owned&utm_campaign=insights_cta&utm_content=insights';
+const KAKAO_URL = 'https://pf.kakao.com/_mWxcMb';
 
 export const metadata: Metadata = {
   title: '배우 이미지·캐릭터 브랜딩 인사이트 | TRYANGLE',
