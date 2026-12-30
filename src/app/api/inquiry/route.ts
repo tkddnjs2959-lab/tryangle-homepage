@@ -88,13 +88,14 @@ export async function POST(req: Request) {
   // 발송이 끊길 수 있어 반드시 기다린다.
   const findMessageLine = (label: string) => {
     const line = message.split('\n').find((item) => item.startsWith(`${label}:`));
-    return line ? line.slice(label.length + 1).trim() : '-';
+    return line ? line.slice(label.length + 1).trim() : '';
   };
 
   await notifySms({
     name,
-    age: findMessageLine('나이'),
-    consultationDate: findMessageLine('상담 희망'),
+    age: findMessageLine('나이') || '-',
+    // 레슨 예약 폼은 '희망 요일·시간', 공용 폼은 '상담 희망'으로 보낸다.
+    consultationDate: findMessageLine('희망 요일·시간') || findMessageLine('상담 희망') || '-',
   });
 
   return NextResponse.json({ ok: true });
