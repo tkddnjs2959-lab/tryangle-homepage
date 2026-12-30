@@ -7,7 +7,6 @@ import AttributionCapture from './AttributionCapture';
 export const metadata: Metadata = {
   metadataBase: new URL('https://tryangle-official.co.kr'),
   alternates: { canonical: '/' },
-  other: { 'link:alternate': 'https://tryangle-official.co.kr/insights/feed.xml' },
   openGraph: {
     type: 'website',
     url: 'https://tryangle-official.co.kr',

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import styles from './page.module.css';
 import { getAttribution } from './AttributionCapture';
-import TrackedLink from './TrackedLink';
+import TrackedLink, { trackEvent } from './TrackedLink';
 
 const DAYS = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 const LESSON_OPTIONS = [
@@ -12,7 +12,8 @@ const LESSON_OPTIONS = [
   '1:1 레슨 · 대표 연기트레이너 · 주 1회',
   '1:1 레슨 · 소속 연기트레이너 · 주 1회',
 ];
-const KAKAO_URL = 'https://app.tryangle-official.co.kr/go/kakao?utm_source=homepage&utm_medium=owned&utm_campaign=inquiry_complete&utm_content=contact_form';
+const ADULT_AGE = 19;
+const KAKAO_URL = 'https://pf.kakao.com/_mWxcMb';
 const TIMES = Array.from({ length: 12 }, (_, index) => {
   const totalMinutes = 10 * 60 + index * 60;
   const hour = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
@@ -56,6 +57,10 @@ export default function ContactForm({
     const selectedSlots = selectedDays.flatMap((day) => (preferredSlots[day] ?? []).map((time) => `${day} ${time}`));
     if (!name.trim() || !age || (!hideGender && !gender) || !contact.trim() || !major || (bookingMode && lessonPreferences.length === 0) || (!hideCoachingAvailability && !mediaExperience)) {
       setError('필수 항목을 모두 입력해주세요.');
+      return;
+    }
+    if (bookingMode && Number(age) < ADULT_AGE) {
+      setError('본 레슨은 만 19세 이상만 신청할 수 있습니다.');
       return;
     }
     if (!privacyAgreed) {
@@ -104,6 +109,7 @@ export default function ContactForm({
         return;
       }
       setState('done');
+      trackEvent('submit_consultation', { placement: bookingMode ? 'coaching_booking_form' : 'contact_form' });
     } catch {
       setError('네트워크 오류입니다. 연결을 확인하고 다시 시도해주세요.');
       setState('idle');
@@ -190,6 +196,7 @@ export default function ContactForm({
         <input
           className={styles.input}
           placeholder="이름"
+          aria-label="이름"
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={40}
@@ -197,7 +204,8 @@ export default function ContactForm({
         <input
           className={styles.input}
           type="number"
-          placeholder="ex)27"
+          placeholder="나이 (예: 27)"
+          aria-label="나이"
           value={age}
           onChange={(e) => setAge(e.target.value)}
           min={13}
@@ -217,6 +225,7 @@ export default function ContactForm({
           className={styles.input}
           type="tel"
           placeholder="전화번호 (-)없이 입력"
+          aria-label="전화번호"
           value={contact}
           onChange={(e) => setContact(e.target.value)}
           maxLength={13}
@@ -313,7 +322,9 @@ export default function ContactForm({
         <span>
           {bookingMode ? '레슨 예약' : '상담 신청'}을 위한 개인정보 수집·이용에 동의합니다.
           <small>
-            수집 항목: 이름, 연락처, 나이{hideGender ? '' : ', 성별'}{bookingMode ? ', 희망 레슨, 희망 요일·시간' : hideCoachingAvailability ? '' : ', 상담 희망 시간'} 등 · 이용 목적: 상담 일정 안내 및 연락
+            수집 항목: 이름, 연락처, 나이{hideGender ? '' : ', 성별'}{bookingMode ? ', 희망 레슨, 희망 요일·시간' : hideCoachingAvailability ? '' : ', 상담 희망 시간'}, 연기 전공 여부{hideCoachingAvailability ? '' : ', 매체연기 경력'} · 이용 목적: 상담 일정 안내 및 연락
+            <br />
+            보유 기간: 신청일로부터 1년 후 삭제 · 동의를 거부할 수 있으며, 거부하면 {bookingMode ? '상담 예약' : '상담 신청'}이 어렵습니다.
           </small>
         </span>
       </label>
