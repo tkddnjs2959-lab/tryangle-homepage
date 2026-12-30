@@ -322,7 +322,9 @@ export default function ContactForm({
         <span>
           {bookingMode ? '레슨 예약' : '상담 신청'}을 위한 개인정보 수집·이용에 동의합니다.
           <small>
-            수집 항목: 이름, 연락처, 나이{hideGender ? '' : ', 성별'}{bookingMode ? ', 희망 레슨, 희망 요일·시간' : hideCoachingAvailability ? '' : ', 상담 희망 시간'} 등 · 이용 목적: 상담 일정 안내 및 연락
+            수집 항목: 이름, 연락처, 나이{hideGender ? '' : ', 성별'}{bookingMode ? ', 희망 레슨, 희망 요일·시간' : hideCoachingAvailability ? '' : ', 상담 희망 시간'}, 연기 전공 여부{hideCoachingAvailability ? '' : ', 매체연기 경력'} · 이용 목적: 상담 일정 안내 및 연락
+            <br />
+            보유 기간: 신청일로부터 1년 후 삭제 · 동의를 거부할 수 있으며, 거부하면 {bookingMode ? '상담 예약' : '상담 신청'}이 어렵습니다.
           </small>
         </span>
       </label>
